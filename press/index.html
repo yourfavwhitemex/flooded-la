@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLOODED LA Media Kit</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a 1996 cartridge press sheet, loud but tidy, warm toward the city
+   IDEA: the game box and its manual, laid flat on a rainy night
+   PICTURE: the trailer itself, framed in raincoat yellow and backpack purple
+   COLOUR and TYPE: storm navy ground, raincoat yellow, purple, flood blue; Silkscreen pixel heads, Work Sans body
+   LAYOUT: logo and trailer up top, facts beside, then copy, features, route, screenshots, art */
+:root{color-scheme:dark;--bg:#111628;--bg2:#182040;--ink:#eef1f8;--mute:#aab3cc;--y:#f5c518;--p:#7d3cc0;--b:#5aa0ff;--line:#2c355a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+img,video{image-rendering:pixelated;display:block;max-width:100%;height:auto}
+h1,h2,h3,.px{font-family:'Silkscreen',monospace;font-weight:700;letter-spacing:.02em;line-height:1.1}
+h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px;color:var(--y);text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;color:var(--ink)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(180deg,#0c1020 0,#1a2346 100%);border-bottom:4px solid var(--p)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.logo{width:min(100%,520px);margin:0 0 6px}
+.tag{font-family:'Silkscreen',monospace;color:#ffe98a;font-size:clamp(17px,2vw,22px);margin:0 0 22px}
+.tv{border:6px solid var(--y);box-shadow:0 0 0 6px var(--p),12px 14px 0 6px #06080f;background:#000}
+.tv video{width:100%;aspect-ratio:16/9}
+.cap{color:var(--mute);font-size:14px;margin-top:22px}
+.facts{background:#0d1122;border:3px solid var(--line);padding:18px 20px}
+.facts dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px}
+.facts dt{font-family:'Silkscreen',monospace;color:var(--b);font-size:14px;padding-top:2px;white-space:nowrap}
+.facts dd{margin:0}
+.pitch{margin:18px 0 0;padding:16px 18px;background:var(--y);color:#1b1030;font-weight:600;font-size:18px;line-height:1.45}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+.copy{background:var(--bg2);border:3px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.copy p{margin:0;max-width:70ch}
+.copy .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.copy .meta span{color:var(--mute);font-size:14px}
+button{font:700 14px 'Silkscreen',monospace;background:var(--p);color:#fff;border:0;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:inset -3px -3px 0 #4e2287,inset 3px 3px 0 #a978e0}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;list-style:none;padding:0;margin:0}
+.feat li{border-top:4px solid var(--y);padding-top:12px}
+.feat p{margin:0;color:var(--mute)}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;counter-reset:b}
+.sign{display:inline-block;background:#1d5aa0;color:#fff;font-family:'Silkscreen',monospace;font-weight:700;font-size:18px;padding:6px 12px;border:3px solid #e8eef8;outline:3px solid #1d5aa0;margin:3px 3px 12px}
+.route p{margin:0;color:var(--mute)}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.shots figure{flex:0 0 min(78vw,300px);margin:0;scroll-snap-align:start}
+.shots img{width:100%;border:4px solid #000;outline:3px solid var(--line)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.nav{display:flex;gap:8px;margin-bottom:14px}
+.art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:start}
+.art figure{margin:0;background:#0d1122;border:3px solid var(--line);padding:14px}
+.chk{background:repeating-conic-gradient(#20284a 0 25%,#171e3a 0 50%) 0 0/16px 16px}
+.note{color:var(--mute);font-size:14px;margin:14px 0 0}
+footer{border-top:4px solid var(--p);color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="logo.png" width="1440" height="576" alt="FLOODED LA logo: yellow pixel letters, with LA half under blue floodwater">
+      <p class="tag">Outrun the flood. Beat the bell.</p>
+      <div class="tv"><video controls playsinline preload="metadata" poster="poster.jpg" src="trailer.mp4" aria-label="FLOODED LA trailer"></video></div>
+      <p class="cap">Trailer, 33 seconds, 1920×1080, cut from real gameplay with the in-game chiptune theme.</p>
+    </div>
+    <aside class="facts" aria-label="Fact sheet">
+      <h2 style="font-size:24px">Fact sheet</h2>
+      <dl>
+        <dt>Title</dt><dd>FLOODED LA</dd>
+        <dt>Genre</dt><dd>Arcade runner, chase and dodge</dd>
+        <dt>Platform</dt><dd>Web browser, desktop and phone</dd>
+        <dt>Controls</dt><dd>Arrows or WASD, Space to hop, Shift to sprint. On phones: thumbstick, HOP and SPRINT buttons.</dd>
+        <dt>Run length</dt><dd>About 90 seconds</dd>
+        <dt>Players</dt><dd>1</dd>
+        <dt>Price</dt><dd>Free, no account</dd>
+        <dt>Saves</dt><dd>Best run kept in the browser</dd>
+        <dt>Setting</dt><dd>A rain-soaked Downtown Los Angeles, drawn in late-’90s console pixel art. The route, theaters and school are fictional.</dd>
+      </dl>
+      <p class="pitch">A kid in a yellow raincoat has four in-game minutes to reach school. The storm drains have other plans.</p>
+    </aside>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2>Ready-to-use copy</h2>
+  <div class="cols" id="copy"></div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>What makes it play</h2>
+  <ul class="feat">
+    <li><h3>A flood that chases you</h3><p>A storm drain bursts on the first block and the water follows you to school. Short sprints push it back; every bump lets it close in.</p></li>
+    <li><h3>One more run</h3><p>Runs last about a minute and a half. Block checkpoints, instant retry and a saved best run keep you going.</p></li>
+    <li><h3>The Big Splash</h3><p>A bus hits standing water by the school. Duck under the corner-store awning, or keep moving behind the planter.</p></li>
+    <li><h3>Three hazards you can read</h3><p>Bright shallow puddles you can hop, dark choppy water you walk around, and bus spray that shows its zone before it hits.</p></li>
+    <li><h3>The sock meter</h3><p>Dry, Damp, Soaked. Soaked shoes slide on the pavement, but you can always finish the walk.</p></li>
+    <li><h3>A neighborhood, not a backdrop</h3><p>Commuters, vendors, students and unhoused neighbors share the sidewalk. Give them room and they'll cheer you on.</p></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The route</h2>
+  <div class="route">
+    <div><span class="sign">4TH ST</span><p>Step out of the Casa Lucia apartments and learn the moves one at a time. Then weave past tents and carts along the fence as the drain bursts behind you.</p></div>
+    <div><span class="sign">BROADWAY</span><p>Glowing theater marquees, umbrella crowds and bus spray. A man darts out from his tent after a runaway tarp, and a trash can rolls loose.</p></div>
+    <div><span class="sign">HILL ST</span><p>Wait for the walk signal, then the water spills over the curb. Hop floating debris, or step up onto the plaza and let the surge pass.</p></div>
+    <div><span class="sign">SCHOOL BLOCK</span><p>The Big Splash, one last rolling trash can, and a sprint up the steps as the flood hits the bottom stair. Then the bell.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>Screenshots</h2>
+  <div class="nav"><button id="prev" aria-label="Previous screenshot">Prev</button><button id="next" aria-label="Next screenshot">Next</button></div>
+  <div class="shots" id="shots" tabindex="0" aria-label="Screenshots"></div>
+  <p class="note">960×1280 PNG, each pixel scaled 4×. Right-click or long-press any image to save it.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Logo and art</h2>
+  <div class="art">
+    <figure><div class="chk"><img src="logo.png" alt="FLOODED LA logo on a transparent background"></div><figcaption>Logo, transparent PNG, 1440×576</figcaption></figure>
+    <figure><img src="keyart.png" alt="Key art: the kid in a yellow raincoat under a green apartment awning, looking down at one dry sneaker before stepping into the rain"><figcaption>Key art (title screen), 960×1280</figcaption></figure>
+    <figure><img src="banner.png" alt="Banner: FLOODED LA logo over a rainy night skyline, with the tagline Outrun the flood. Beat the bell."><figcaption>Banner, 1920×1080</figcaption></figure>
+  </div>
+  <p class="note">Please keep the pixel art crisp: scale by whole numbers with nearest-neighbor, never smooth.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">FLOODED LA. Original characters, route, art and music. All art and music are generated by the game itself; no outside assets.</div></footer>
+
+<script>
+{
+const COPY=[
+ ['One line','FLOODED LA is a 90-second arcade dash through a rain-soaked Downtown LA: outrun a rising flood and make the school bell.'],
+ ['About 50 words','A kid in a yellow raincoat has four in-game minutes to get to school, and the storm drains have other plans. FLOODED LA is a chunky late-’90s pixel-art runner: weave around tents, carts and commuters, hop puddles, dodge bus spray, and sprint ahead of a flood that chases you to the school steps.'],
+ ['About 100 words','FLOODED LA is an arcade runner set on one wild, rainy morning in Downtown Los Angeles. You play a kid in a yellow raincoat and a purple backpack with four in-game minutes to reach school. A storm drain bursts on the first block and the water chases you up 4th Street, Broadway and Hill Street. Short sprints push it back; every bump lets it gain. Hop puddles, walk around deep water, read the bus spray, and choose your line through the Big Splash at the school corner. Runs last about 90 seconds, play in any browser with keyboard or touch, and keep your best time.']
+];
+const host=document.getElementById('copy');
+host.innerHTML=COPY.map((c,i)=>`<div class="copy"><div class="meta"><h3>${c[0]}</h3><button data-i="${i}">Copy</button></div><p>${c[1]}</p><span class="meta"><span>${c[1].split(/\s+/).length} words</span></span></div>`).join('');
+host.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(COPY[b.dataset.i][1]);b.textContent='Copied'}catch(_){b.textContent='Select text'}setTimeout(()=>b.textContent='Copy',1600)});
+const SH=[['screenshot_1.png','4th St: tents along the fence, seconds after the drain bursts'],['screenshot_2.png','Broadway: the bus spray zone is marked before the wave hits'],['screenshot_3.png','Broadway: a neighbor darts out after his runaway tarp'],['screenshot_4.png','Hill St: the flood creeps up from behind'],['screenshot_5.png','School Block: the Big Splash, awning or planter'],['screenshot_6.png','Made it: arrival time, sock condition and clean dodges']];
+const sh=document.getElementById('shots');
+sh.innerHTML=SH.map(s=>`<figure><img src="${s[0]}" width="960" height="1280" alt="${s[1]}"><figcaption>${s[1]}</figcaption></figure>`).join('');
+const go=d=>{const f=sh.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:300;sh.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));document.getElementById('next').addEventListener('click',()=>go(1));
+sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+}
+</script>
+</body>
+</html>

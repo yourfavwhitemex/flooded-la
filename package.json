@@ -1,0 +1,12 @@
+{
+  "name": "flooded-la",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FLOODED LA: outrun the flood, beat the bell. A browser arcade game.",
+  "scripts": {
+    "test": "node tests/playtest.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
