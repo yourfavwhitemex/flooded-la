@@ -37,11 +37,11 @@ The flood chases you through every block: walking loses ground, short sprints pu
 
 ## Publish with GitHub Pages
 
-This repository includes a workflow that publishes the game automatically.
+1. In the repository, open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Set **Branch** to **main** and the folder to **/ (root)**, then select **Save**.
 
-1. Push this repository to GitHub.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow from the **Actions** tab). The game will be live at `https://<your-username>.github.io/<repository-name>/`, and the press kit at `.../press/`.
+After a minute or two the game is live at `https://<your-username>.github.io/<repository-name>/` and the press kit at `.../press/`. Every push to `main` updates it.
 
 ## Project layout
 
@@ -49,7 +49,6 @@ This repository includes a workflow that publishes the game automatically.
 index.html                 The game (single file)
 press/                     Media kit page, trailer, logo, key art, banner, screenshots
 tests/playtest.js          Automated playthrough on desktop and phone (Playwright)
-.github/workflows/pages.yml  GitHub Pages deployment
 ```
 
 ## Testing
