@@ -242,7 +242,7 @@ function axes(){
 let state='title',S=null,best=store.get('best',null),camY=-50,titleT=0;
 function newRun(){
  S={t:0,clock:START,kid:{x:68,y:40,vx:0,sp:0,hop:0,hopCD:0,stam:100,lock:false,wet:0,slow:0,stum:0,deep:false,anim:0,sprint:false,squishT:2},
-  ents:buildLevel(),dodges:0,hits:0,fx:[],pops:[],cars:[],amb:[],ambT:1,sig:{on:false,t:0,spA:0,spB:.5},finT:0,showRes:false,lateRung:false,flash:0,thT:5,res:null,big:{st:0,t:0},react:null,saidFresh:false,saidBeef:false,wave:{on:false,F:0,caught:0,grace:0,snd:0},cpi:0,sign:{t:'4TH ST',a:0},restarts:0,wipe:0};
+  ents:buildLevel(),dodges:0,hits:0,fx:[],pops:[],cars:[],amb:[],ambT:1,sig:{on:false,t:0,spA:0,spB:.5},finT:0,showRes:false,lateRung:false,flash:0,thT:5,res:null,big:{st:0,t:0},react:null,saidFresh:false,saidBeef:false,wave:{on:false,F:0,caught:0,grace:0,snd:0},cpi:0,sign:{t:'4TH ST',a:0},restarts:0,wipe:0,irisO:0,cpPending:0};
  camY=S.kid.y-80;
 }
 function start(){initAudio();newRun();state='play';musicOn=true;menu('');sfx('click');hopReq=false}
@@ -357,7 +357,7 @@ function update(dt){
   }else if(e.t==='bus')updBus(e,dt);
  }
  // intersection
- updCross(dt);updBig(dt);updWave(dt);updCP();if(S.react)S.react.a+=dt;if(S.sign)S.sign.a+=dt;if(S.wipe>0)S.wipe-=dt;
+ updCross(dt);updBig(dt);updWave(dt);updCP();if(S.react)S.react.a+=dt;if(S.sign)S.sign.a+=dt;if(S.wipe>0)S.wipe-=dt;S.irisO+=dt;if(S.cpPending>0){S.cpPending-=dt;if(S.cpPending<=0)restartCP()}
  // ambient far-lane traffic
  S.ambT-=dt;if(S.ambT<=0){S.ambT=1.1+Math.random()*1.8;S.amb.push({y:camY-40,c:pick2(['#c0392b','#e8e2d0','#2e5a9c','#3a3a3a','#d4a52a']),v:110+Math.random()*40})}
  for(const a of S.amb)a.y+=a.v*dt;S.amb=S.amb.filter(a=>a.y<camY+H+80);
@@ -498,6 +498,26 @@ function finish(){
  const arr=S.clock,res={arr,sock:sockLvl(),dodges:S.dodges,hits:S.hits,onTime:arr<=BELL,newBest:false};
  if(!best||arr<best.arr-.01||(Math.abs(arr-best.arr)<.01&&res.dodges>best.dodges)){best={arr,sock:res.sock,dodges:res.dodges};store.set('best',best);res.newBest=true}
  S.res=res;pop(102,END_Y+60,'BRRRRRING!','#fff4b0');if(res.onTime&&BELL-arr<=12)react('MADE IT. BARELY.');
+}
+/* ---------- iris transition (ported from Universal-Transition-Shader's shape reveal, CC0) ---------- */
+const IRIS_OPEN=.55,IRIS_CLOSE=.45,IRIS_MAX=Math.ceil(Math.hypot(W,H));
+const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function iris(cx,cy,r,col='#08060f',rim='#f5c518'){
+ cx=Math.round(cx);cy=Math.round(cy);r=Math.max(0,r);if(r>=IRIS_MAX)return;
+ ctx.fillStyle=col;if(r<1){ctx.fillRect(0,0,W,H);return}
+ const R2=(r+3)*(r+3);
+ for(let y=0;y<H;y++){const dy=y-cy;if(dy*dy>=R2){ctx.fillRect(0,y,W,1);continue}
+  const w=Math.sqrt(R2-dy*dy)|0;if(cx-w>0)ctx.fillRect(0,y,cx-w,1);if(cx+w<W)ctx.fillRect(cx+w,y,W-cx-w,1)}
+ // 3px Bayer-dithered edge so it reads as pixel art, not a smooth vector circle
+ const x0=Math.max(0,cx-r-3),x1=Math.min(W,cx+r+3),y0=Math.max(0,cy-r-3),y1=Math.min(H,cy+r+3);
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const d=Math.hypot(x-cx,y-cy)-r;if(d<0||d>=3)continue;
+  if(d/3>bay(x,y))continue;ctx.fillRect(x,y,1,1)}
+ if(rim&&r>4){ctx.fillStyle=rim;const n=Math.max(12,r*4|0);for(let q=0;q<n;q++){const a=q/n*Math.PI*2,px=Math.round(cx+Math.cos(a)*(r-1)),py=Math.round(cy+Math.sin(a)*(r-1));if((px+py)&1)ctx.fillRect(px,py,1,1)}}
+}
+function drawIrisFX(){const k=S.kid,kx=k.x,ky=sy(k.y)-12;
+ if(S.cpPending>0){iris(kx,ky,IRIS_MAX*easeIO(S.cpPending/IRIS_CLOSE));return}
+ if(state==='finish'&&S.finT>1.85){const p=Math.min(1,(S.finT-1.85)/.75);iris(kx,ky,IRIS_MAX*(1-easeIO(p)),'#08060f',p<1?'#f5c518':null);return}
+ if(S.irisO<IRIS_OPEN)iris(kx,ky,IRIS_MAX*easeIO(S.irisO/IRIS_OPEN));
 }
 function drawPause(){ctx.fillStyle='rgba(12,8,24,.7)';ctx.fillRect(0,0,W,H);textS(ctx,'PAUSED',120,80,'#f5c518',4,'c','#4e2287');text(ctx,'THE RAIN WILL WAIT. THE BELL WON\'T.',120,112,'#cfe2f6',1,'c');text(ctx,touchMode?'':'P OR ESC TO RESUME',120,124,'#8a7fa8',1,'c')}
 
@@ -798,6 +818,7 @@ function drawWorld(dt){
  for(const p of S.pops){const s=sy(p.y)-p.a*14;ctx.globalAlpha=Math.min(1,(1.4-p.a)*2);textS(ctx,p.t,clamp(p.x,4+tw(p.t)/2,236-tw(p.t)/2),s,p.col,1,'c');ctx.globalAlpha=1}
  drawReact();drawSign();drawWaveHint();
  if(S.wipe>0){ctx.fillStyle=`rgba(8,6,16,${Math.min(1,S.wipe*1.6).toFixed(2)})`;ctx.fillRect(0,0,W,H)}
+ drawIrisFX();
 }
 function drawPrompt(){
  if(state!=='play')return;const k=S.kid;
@@ -964,7 +985,7 @@ function updWave(dt){const w=S.wave,k=S.kid;
  if(k.raised&&w.F>k.y-6){w.F=k.y-150;w.caught=0;pop(k.x,k.y+26,'THE SURGE PASSED',"#8af08a");sfx('rush',1);return}
  if(w.F>=k.y-3){
   if(!w.caught){w.caught=1;w.grace=1.6;k.stum=.5;w.F=k.y-34;wet(25,'FOAM!','wave');sfx('splash');pop(k.x,k.y+30,'PULL AWAY!','#ff8a6b')}
-  else restartCP()}
+  else if(!(S.cpPending>0)){S.cpPending=IRIS_CLOSE;sfx('late')}}
  if(w.caught&&lead>110)w.caught=0}
 function updCP(){const k=S.kid;for(let i=CPS.length-1;i>0;i--)if(k.y>=CPS[i].y){if(i>S.cpi){S.cpi=i;S.sign={t:CPS[i].n,a:0}}break}}
 function restartCP(){const cp=CPS[S.cpi],o=S;
@@ -972,7 +993,7 @@ function restartCP(){const cp=CPS[S.cpi],o=S;
  const k=S.kid;k.x=cp.x;k.y=cp.y;k.wet=Math.max(o.kid.wet,40);S.camF=undefined;
  for(const e of S.ents){if(e.t==='bus'){if(e.trig<cp.y){e.st=3;e.counted=true}}else if(e.y<cp.y)e.counted=true}
  const w=S.wave;w.d1=cp.y>1290;w.d2=cp.y>3220;if(cp.y>1290&&cp.y<2800||cp.y>3220){w.on=true;w.F=cp.y-150-Math.min(3,S.restarts-1)*30}
- S.wipe=.7;sfx('late');pop(k.x,k.y+30,'CAUGHT! BACK TO '+cp.n,'#ff8a6b')}
+ S.irisO=0;pop(k.x,k.y+30,'CAUGHT! BACK TO '+cp.n,'#ff8a6b')}
 function groundExtras(){
  for(const b of BLD){if(b.k!=='fence')continue;const t=sy(b.y1),bt=sy(b.y0);if(bt<0||t>H)continue;rect(0,t,50,bt-t,'#3c3832');
   for(let wy=b.y0+6;wy<b.y1;wy+=9){const h=hash(wy*3),s=sy(wy);if(s<-4||s>H+4)continue;rect(4+h%38,s,2,1,'#4f6a38');rect(5+h%38,s-1,1,1,'#6a8a48');if(h%3===0)ell(10+(h>>4)%30,s+3,5,1,'#4a6488')}
